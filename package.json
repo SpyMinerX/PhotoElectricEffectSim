@@ -1,9 +1,10 @@
 {
-    "scripts": {
-      "start": "servor --reload"
-    },
-    "dependencies": {
-      "servor": "^4.0.2"
-    }
+  "private": true,
+  "scripts": {
+    "start": "servor --reload",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "servor": "^4.0.2"
   }
-  
+}

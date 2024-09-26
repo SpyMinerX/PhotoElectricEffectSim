@@ -1,0 +1,119 @@
+/* Colour belongs to the light. Everything else on this page is black, white or grey. */
+:root {
+  --ink: #17191d;
+  --soft: #565c65;
+  --line: #c6cbd2;
+  --page: #f2f4f6;
+  --paper: #fff;
+  --focus: #1463ff;
+  --light: #7f00ff;
+  --spectrum: #000;
+  --thumb: 30px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+
+* { box-sizing: border-box; }
+body { max-width: 72rem; margin: 0 auto; padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+h2, legend, label { font-size: 1.05rem; font-weight: 650; }
+output { font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.head { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; align-items: center; margin-bottom: 1.1rem; }
+.head p { grid-column: 1 / -1; max-width: 46rem; color: var(--soft); }
+.languages { display: flex; gap: 0.25rem; }
+.languages button { min-height: 2.75rem; padding: 0 0.6rem; border: 0; background: none; color: var(--soft); }
+.languages button[aria-pressed="true"] { color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.noscript { padding: 1rem; background: var(--paper); }
+
+/* The bench: the dark tube on top, the spectrum as its scale right below */
+.scene { position: relative; height: clamp(15.5rem, 44vh, 25rem); background: #000; border-radius: 10px 10px 0 0; overflow: hidden; }
+.scene canvas { display: block; width: 100%; height: 100%; }
+.scene__pause { position: absolute; top: 0.5rem; left: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid #fff6; border-radius: 6px; background: #000a; color: #fff; }
+.scene__pause:hover { border-color: #fff; }
+.scene__pause:focus-visible { outline-color: #fff; }
+
+.light__scale { position: relative; height: 3.5rem; background: var(--spectrum); border-radius: 0 0 10px 10px; }
+.light__scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: ew-resize; border-radius: 0 0 10px 10px; }
+.light__scale input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: 3.5rem; border: 4px solid #fff; border-radius: 8px; background: var(--light); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
+.light__scale input::-moz-range-thumb { width: var(--thumb); height: 3.5rem; border: 4px solid #fff; border-radius: 8px; background: var(--light); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
+.light__invisible { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; color: #fff; }
+/* The bracket spans all wavelengths that release electrons from the chosen metal. */
+.light__limit { width: calc(var(--limit) * (100% - var(--thumb)) + var(--thumb) / 2); min-width: 1rem; margin-top: 0.4rem; border: 2px solid var(--ink); border-top: 0; height: 0.6rem; transition: width 0.25s; }
+.light__text { color: var(--soft); }
+.light__value { padding-top: 0.4rem; }
+
+.situation { margin: 0.9rem 0 1.6rem; font-size: clamp(1.15rem, 2.4vw, 1.4rem); font-weight: 650; line-height: 1.3; min-height: 1.3em; }
+
+.desk { display: grid; gap: 2.2rem 4rem; }
+.desk__left { display: grid; gap: 1.8rem; align-content: start; }
+
+legend { padding: 0; }
+.metals__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.5rem; }
+.metals label { position: relative; font-size: 1rem; font-weight: 400; cursor: pointer; }
+.metals input { position: absolute; inset: 0; margin: 0; opacity: 0; }
+.metals span { display: grid; justify-items: center; gap: 0.35rem; padding: 0.6rem 0.25rem 0.5rem; border: 2px solid transparent; border-radius: 8px; background: var(--paper); }
+.metals span::before { content: ""; width: 0.8rem; height: 1.9rem; border-radius: 2px; background: var(--metal); box-shadow: inset 0 0 0 1px #0003; }
+.metals :checked + span { border-color: var(--ink); font-weight: 650; }
+.metals :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.control input, .current input { display: block; width: 100%; height: 2.75rem; margin: 0; appearance: none; background: linear-gradient(var(--line), var(--line)) center / calc(100% - var(--thumb)) 6px no-repeat; cursor: ew-resize; }
+.control input::-webkit-slider-thumb, .current input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--thumb); border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.control input::-moz-range-thumb, .current input::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); }
+
+.energy__bar { position: relative; display: flex; height: 2.1rem; margin: 1.9rem 0 0.6rem; background: linear-gradient(var(--line), var(--line)) bottom / 100% 2px no-repeat; }
+.energy__used { background: var(--light); opacity: 0.45; }
+.energy__left { background: var(--light); }
+.energy__need { position: absolute; top: -0.45rem; bottom: -0.2rem; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.energy__need::before { content: attr(data-value); position: absolute; bottom: 100%; left: 0; translate: -50% 0; white-space: nowrap; font-size: 0.95rem; }
+.energy p { min-height: 4.5em; }
+
+.current h2 output { font-weight: 400; margin-left: 0.4rem; }
+#chart { display: block; width: 100%; height: 13rem; margin-top: 0.4rem; touch-action: pan-y; cursor: ew-resize; overflow: visible; }
+#chart text { font-size: 15px; fill: var(--soft); }
+#chart .curve { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+#chart .axis { stroke: var(--line); }
+#chart .stop { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+#chart .point { fill: var(--ink); stroke: var(--page); stroke-width: 3; }
+.current__scale { position: relative; height: 1.6rem; color: var(--soft); font-size: 0.95rem; }
+.current__scale span { position: absolute; left: calc(var(--at) * (100% - var(--thumb)) + var(--thumb) / 2); translate: -50% 0; white-space: nowrap; }
+
+.try { margin-top: 2.6rem; }
+.try ul { list-style: none; display: grid; gap: 1.4rem 2.5rem; margin-top: 0.9rem; }
+.try h3 { margin: 0 0 0.15rem; font-size: 1.05rem; }
+.try p { color: var(--soft); max-width: 34rem; }
+.try button { min-height: 2.75rem; margin-top: 0.5rem; padding: 0 1rem; border: 2px solid var(--ink); border-radius: 6px; background: none; }
+.try button:hover { background: var(--ink); color: #fff; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 56rem) {
+  .desk { grid-template-columns: 1fr 1fr; }
+  .try ul { grid-template-columns: repeat(3, 1fr); }
+  .try li { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; }
+}
+
+/* On a phone the tube stays in sight while the controls below are used. */
+@media (max-width: 40rem) and (min-height: 40rem) {
+  .scene { position: sticky; top: 0; z-index: 1; }
+}
+
+@media (max-width: 40rem) {
+  .light__hint { display: none; }
+}
+
+@media (max-width: 24rem) {
+  .head { grid-template-columns: 1fr; }
+  .languages { order: -1; margin-left: -0.6rem; }
+  .metals__row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

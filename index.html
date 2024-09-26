@@ -1,115 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhotoElectric Effect Simulation</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #f4f4f4;
-        }
-
-        #simulationContainer {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-around;
-            align-items: center;
-            width: 100%;
-            height: 100%;
-            padding: 20px;
-        }
-
-        #controls {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        #canvasContainer {
-            position: relative;
-            flex: 1;
-            height: 80vh; /* Make the height responsive to screen */
-            display: flex;
-            justify-content: center;
-        }
-
-        canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-            border: 1px solid #000;
-            background-color: #fff;
-        }
-
-        .sliderContainer {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        #intensityControl {
-            margin-top: 20px;
-            width: 200px;
-        }
-
-        #currentMeter {
-            margin-top: 20px;
-            background-color: yellow;
-            border: 1px solid black;
-            padding: 5px;
-            font-family: Arial, sans-serif;
-            font-size: 18px;
-            color: black;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photoelectric effect</title>
+  <meta name="description" content="Simulation of the photoelectric effect for physics lessons: choose a metal, change the light and the voltage, and watch the electrons.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M27 5 11 14' stroke='%23a884ff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M7 8v16' stroke='%23c3c7cf' stroke-width='5'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="physics.js" defer></script>
+  <script src="scripts.js" defer></script>
 </head>
 <body>
-    <div id="simulationContainer">
-        <!-- Control panel -->
-        <div id="controls">
-            <div class="sliderContainer">
-                <label for="wavelength">Wavelength (nm):</label>
-                <input type="range" id="wavelength" name="wavelength" min="100" max="800" value="400">
-            </div>
+  <header class="head">
+    <h1 data-text="title">Photoelectric effect</h1>
+    <div class="languages" role="group" aria-label="Sprache / Language">
+      <button type="button" data-language="de" lang="de">Deutsch</button>
+      <button type="button" data-language="en" lang="en">English</button>
+    </div>
+    <p data-text="idea">Light can knock electrons out of a metal. Whether it works is decided by the wavelength. The brightness only decides how many come out.</p>
+  </header>
 
-            <div class="sliderContainer">
-                <label for="intensity">Intensity:</label>
-                <input type="range" id="intensity" name="intensity" min="0" max="100" value="50">
-            </div>
+  <main>
+    <noscript><p class="noscript">This simulation needs JavaScript. Diese Simulation braucht JavaScript.</p></noscript>
 
-            <div class="sliderContainer">
-                <label for="material">Material:</label>
-                <select id="material" name="material">
-                    <option value="sodium">Sodium</option>
-                    <option value="zinc">Zinc</option>
-                    <option value="copper">Copper</option>
-                    <option value="platinum">Platinum</option>
-                </select>
-            </div>
+    <div class="bench">
+      <div class="scene">
+        <canvas id="scene" role="img" aria-labelledby="situation"></canvas>
+        <button type="button" class="scene__pause" id="pause"></button>
+      </div>
 
-            <!-- Current meter display -->
-            <div id="currentMeter">Current: 0.000 A</div>
+      <div class="light">
+        <div class="light__scale">
+          <span class="light__invisible" aria-hidden="true"><span data-text="ultraviolet"></span><span class="light__hint" data-text="invisible"></span></span>
+          <input type="range" id="wavelength" min="150" max="750" step="1" aria-labelledby="wavelength-label">
+        </div>
+        <div class="light__limit" id="limit" aria-hidden="true"></div>
+        <p class="light__text" id="limit-text"></p>
+        <p class="light__value"><label id="wavelength-label" for="wavelength" data-text="wavelength"></label> <output for="wavelength" id="wavelength-value"></output></p>
+      </div>
+
+      <p class="situation" id="situation" aria-live="polite"></p>
+
+      <div class="desk">
+        <div class="desk__left">
+          <fieldset class="metals">
+            <legend data-text="metal"></legend>
+            <div class="metals__row" id="metals"></div>
+          </fieldset>
+
+          <div class="control">
+            <p><label for="brightness" data-text="brightness"></label> <output for="brightness" id="brightness-value"></output></p>
+            <input type="range" id="brightness" min="0" max="100" step="1">
+          </div>
+
+          <section class="energy" aria-labelledby="energy-title">
+            <h2 id="energy-title" data-text="energyTitle"></h2>
+            <div class="energy__bar" aria-hidden="true">
+              <span class="energy__used" id="energy-used"></span><span class="energy__left" id="energy-left"></span><span class="energy__need" id="energy-need"></span>
+            </div>
+            <p id="energy-text"></p>
+          </section>
         </div>
 
-        <!-- Simulation canvas -->
-        <div id="canvasContainer">
-            <canvas id="simulationCanvas"></canvas>
-        </div>
+        <section class="current" aria-labelledby="current-title">
+          <h2 id="current-title"><span data-text="current"></span> <output id="current-value"></output></h2>
+          <svg id="chart" role="img" aria-labelledby="chart-text"></svg>
+          <input type="range" id="voltage" min="-6" max="3" step="0.02">
+          <div class="current__scale" id="voltage-scale" aria-hidden="true"></div>
+          <p><label for="voltage" data-text="voltage"></label> <output for="voltage" id="voltage-value"></output></p>
+          <p class="visually-hidden" id="chart-text"></p>
+        </section>
+      </div>
     </div>
 
-    <script src="scripts.js"></script>
+    <section class="try" aria-labelledby="try-title">
+      <h2 id="try-title" data-text="tryTitle"></h2>
+      <ul id="experiments"></ul>
+    </section>
+  </main>
 </body>
 </html>
